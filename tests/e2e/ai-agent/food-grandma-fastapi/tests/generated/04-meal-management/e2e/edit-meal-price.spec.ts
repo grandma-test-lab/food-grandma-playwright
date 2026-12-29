@@ -23,6 +23,7 @@ test.describe("MEAL-T02：修改既有餐點價格", () => {
     const created = await restaurantMeals.create(input);
     expect(created.id).toEqual(expect.any(Number));
     expect(created).toMatchObject(input);
+    const control = await restaurantMeals.create({ ...input, name: `MEAL-T02 對照餐點 ${runId}` });
     const idsBefore = await restaurantMeals.ids();
     expect(idsBefore).toContain(created.id);
 
@@ -59,6 +60,7 @@ test.describe("MEAL-T02：修改既有餐點價格", () => {
       [...idsBefore].sort((a, b) => a - b),
     );
     expect(mealsAfter.filter((m) => m.name === created.name)).toHaveLength(1);
+    expect(await restaurantMeals.get(control.id)).toEqual(control);
 
     // 7. 重新開啟編輯頁：名稱與描述為原值，價格為 150
     await mealFormPage.goto(created.id);

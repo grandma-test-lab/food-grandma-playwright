@@ -18,6 +18,20 @@ case "$ACTION" in
     echo "==> Starting food-grandma-web (:8082)"
     (cd "$REPO_ROOT/food-grandma-web" && docker compose up -d --build)
 
+    echo "==> Waiting for the local API"
+    ready=false
+    for attempt in {1..60}; do
+      if curl -fsS --max-time 2 http://localhost:8081/openapi.json -o /dev/null 2>/dev/null; then
+        ready=true
+        break
+      fi
+      sleep 1
+    done
+    if [[ "$ready" != true ]]; then
+      echo "Food Grandma API did not become ready on localhost:8081" >&2
+      exit 1
+    fi
+
     echo "==> Seeding demo data"
     curl -fsS -X POST -H "X-Demo-Reset-Key: $DEMO_RESET_KEY" http://localhost:8081/api/test/reset
     curl -fsS -X POST -H "X-Demo-Reset-Key: $DEMO_RESET_KEY" http://localhost:8081/api/test/seed
