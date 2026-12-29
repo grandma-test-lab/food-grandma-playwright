@@ -29,7 +29,7 @@ async function expectMealSaved(page: Page, api: Api, token: string, meal: MealIn
 }
 
 test.describe('改寫前：逐一宣告新增餐點測試', () => {
-  test('CH28-T03 [MEAL-T01] 新增香煎雞腿便當，價格為 120 元', async ({ page, api, restaurant }) => {
+  test('CH22-T03 [MEAL-T01] 新增香煎雞腿便當，價格為 120 元', async ({ page, api, restaurant }) => {
     // Arrange：準備餐點資料並開啟餐點管理頁面。
     const meal = { name: '香煎雞腿便當', description: '附白飯與三樣配菜', price: 120 };
     const meals = new MealsPage(page);
@@ -47,7 +47,7 @@ test.describe('改寫前：逐一宣告新增餐點測試', () => {
     await expectMealSaved(page, api, restaurant.token, meal);
   });
 
-  test('CH28-T04 [MEAL-T04] 新增試吃小菜，價格為 0 元', async ({ page, api, restaurant }) => {
+  test('CH22-T04 [MEAL-T04] 新增試吃小菜，價格為 0 元', async ({ page, api, restaurant }) => {
     // Arrange：準備餐點資料並開啟餐點管理頁面。
     const meal = { name: '試吃小菜', description: '免費試吃', price: 0 };
     const meals = new MealsPage(page);

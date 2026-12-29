@@ -134,7 +134,7 @@ def run_phase(target, extra, variant=None):
         demo_reset_key = secrets.token_hex(24)
         env['DEMO_RESET_KEY'] = demo_reset_key
         if target == '21':
-            env['CH27_DEMO_RESET_KEY'] = demo_reset_key
+            env['CH21_DEMO_RESET_KEY'] = demo_reset_key
     launch('api', [str(PYTHON), '-m', 'uvicorn', 'app.main:app', '--host', '127.0.0.1', '--port', '18081'],
            REPO / 'food-grandma-fastapi', env, folder / 'api-service.log', 18081)
     prepare_servers()

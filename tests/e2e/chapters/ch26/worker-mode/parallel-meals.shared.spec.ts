@@ -7,7 +7,7 @@ test.describe('v2 共用餐點的反例', () => {
   let sharedMeal: MealView;
 
   test.beforeAll(async ({ api }) => {
-    const world = new World(api, 'CH34-T01');
+    const world = new World(api, 'CH26-T01');
     const restaurant = await world.restaurant();
     restaurantToken = restaurant.token;
     sharedMeal = await api.createMeal(restaurantToken, { name: '雞腿便當', price: 100 });

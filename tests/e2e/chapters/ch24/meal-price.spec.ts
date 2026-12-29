@@ -7,7 +7,7 @@ import { expect, test, World } from '../support/test';
 
 
 test.describe('未使用本章模式', () => {
-  test('CH31-T01 將原價格 100 修改為 150，保留原餐點及其他資料', async ({ page, api, restaurant, caseId, request }, info) => {
+  test('CH24-T01 將原價格 100 修改為 150，保留原餐點及其他資料', async ({ page, api, restaurant, caseId, request }, info) => {
     // Arrange：準備本次餐點，開啟編輯頁面並確認原有資料。
     const draft = { title: `${caseId} meal ${info.repeatEachIndex + 1}`, description: `${caseId} original description`, imageUrl: '', amount: 100 };
     const input = { name: draft.title, short_description: draft.description, image: draft.imageUrl, price: draft.amount };
@@ -34,7 +34,7 @@ test.describe('未使用本章模式', () => {
     await expect(form.price()).toHaveValue(String(150));
   });
 
-  test('CH31-T02 使用餐廳與外送員的認證查詢資料', async ({ api, request, caseId }, info) => {
+  test('CH24-T02 使用餐廳與外送員的認證查詢資料', async ({ api, request, caseId }, info) => {
     // Arrange：取得餐廳與外送員的測試帳號。
     const world = new World(api, caseId);
     const restaurant = await world.restaurant();
@@ -53,7 +53,7 @@ test.describe('未使用本章模式', () => {
 });
 
 test.describe('v1', () => {
-  test('CH31-T01 將原價格 100 修改為 150，保留原餐點及其他資料', async ({ page, api, restaurant, caseId, request }, info) => {
+  test('CH24-T01 將原價格 100 修改為 150，保留原餐點及其他資料', async ({ page, api, restaurant, caseId, request }, info) => {
     // Arrange：準備本次餐點，開啟編輯頁面並確認原有資料。
     const draft = { title: `${caseId} meal ${info.repeatEachIndex + 1}`, description: `${caseId} original description`, imageUrl: '', amount: 100 };
     const input = { name: draft.title, short_description: draft.description, image: draft.imageUrl, price: draft.amount };
@@ -80,7 +80,7 @@ test.describe('v1', () => {
     await expect(form.price()).toHaveValue(String(150));
   });
 
-  test('CH31-T02 使用餐廳與外送員的認證查詢資料', async ({ api, request, caseId }, info) => {
+  test('CH24-T02 使用餐廳與外送員的認證查詢資料', async ({ api, request, caseId }, info) => {
     // Arrange：取得餐廳與外送員的測試帳號。
     const world = new World(api, caseId);
     const restaurant = await world.restaurant();
@@ -142,7 +142,7 @@ test.describe('v2（含 Adapter 教學延伸）', () => {
       return this.api.listMeals(this.token);
     }
   }
-  test('CH31-T01 將原價格 100 修改為 150，保留原餐點及其他資料', async ({ page, api, restaurant, caseId, request }, info) => {
+  test('CH24-T01 將原價格 100 修改為 150，保留原餐點及其他資料', async ({ page, api, restaurant, caseId, request }, info) => {
     // Arrange：準備本次餐點，開啟編輯頁面並確認原有資料。
     const draft = { title: `${caseId} meal ${info.repeatEachIndex + 1}`, description: `${caseId} original description`, imageUrl: '', amount: 100 };
     const catalog = new V1MealAdapter(api, restaurant.token);
@@ -169,7 +169,7 @@ test.describe('v2（含 Adapter 教學延伸）', () => {
     await expect(form.price()).toHaveValue(String(150));
   });
 
-  test('CH31-T02 使用餐廳與外送員的認證查詢資料', async ({ api, request, caseId }, info) => {
+  test('CH24-T02 使用餐廳與外送員的認證查詢資料', async ({ api, request, caseId }, info) => {
     // Arrange：取得餐廳與外送員的測試帳號。
     const world = new World(api, caseId);
     const restaurant = await world.restaurant();

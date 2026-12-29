@@ -4,7 +4,7 @@ import { openManagementAs } from '../../support/pages';
 import { expect, test } from '../../support/test';
 
 test.describe('未使用 POM', () => {
-  test('CH20-T01 修改原餐點價格為 150', async ({ page, api, restaurant, subject }, info) => {
+  test('CH17-T02 修改原餐點價格為 150', async ({ page, api, restaurant, subject }, info) => {
     // Arrange：準備餐點，開啟編輯頁面並確認原有資料。
     const { original, idsBefore } = subject;
     await openManagementAs(page, restaurant.token, '/management/meals');
@@ -52,7 +52,7 @@ test.describe('v1', () => {
     price() { return this.page.getByTestId('meal-price'); }
     submit() { return this.page.getByTestId('meal-submit'); }
   }
-  test('CH20-T01 修改原餐點價格為 150', async ({ page, api, restaurant, subject }, info) => {
+  test('CH17-T02 修改原餐點價格為 150', async ({ page, api, restaurant, subject }, info) => {
     // Arrange：準備餐點，開啟編輯頁面並確認原有資料。
     const { original, idsBefore } = subject;
     const meals = new MealsPage(page);
@@ -143,7 +143,7 @@ test.describe('v2', () => {
       await this.submit.click();
     }
   }
-  test('CH20-T01 修改原餐點價格為 150', async ({ page, api, restaurant, subject }, info) => {
+  test('CH17-T02 修改原餐點價格為 150', async ({ page, api, restaurant, subject }, info) => {
     // Arrange：準備餐點，開啟編輯頁面並確認原有資料。
     const { original, idsBefore } = subject;
     const meals = new MealsPage(page);

@@ -5,7 +5,7 @@ import { ApiMealsRepository } from '../../ch25/repository/api-meals-repository';
 test.describe('v2 使用 Repository', () => {
   test.describe.configure({ mode: 'parallel' });
 
-  test('CH32-T01 修改原餐點價格', async ({ page, api, restaurant }) => {
+  test('CH26-T03 修改原餐點價格', async ({ page, api, restaurant }) => {
     // Arrange：建立一筆 100 元的雞腿便當。
     const input = {
       name: '雞腿便當',
@@ -35,7 +35,7 @@ test.describe('v2 使用 Repository', () => {
     });
   });
 
-  test('CH32-T02 修改原餐點價格為 180 元', async ({ page, api, restaurant }) => {
+  test('CH26-T04 修改原餐點價格為 180 元', async ({ page, api, restaurant }) => {
     // Arrange：建立一筆 100 元的雞腿便當。
     const input = {
       name: '雞腿便當',

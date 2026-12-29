@@ -5,8 +5,8 @@ import { driverActions, restaurantOrdersActions } from '../../revised/pages/acti
 import { restaurantOrdersLocators } from '../../revised/pages/locators';
 import { deliveryCardActions, deliveryCardLocators } from './pages/delivery-card';
 
-test.describe('CH15-T03 外送員確認送達後，餐廳看到同一筆訂單已送達', () => {
-  test('CH15-T03 外送員確認送達後，餐廳看到同一筆訂單已送達', async ({ restaurantPage, driverPage, deliveryOrderId }) => {
+test.describe('CH16-T03 外送員確認送達後，餐廳看到同一筆訂單已送達', () => {
+  test('CH16-T03 外送員確認送達後，餐廳看到同一筆訂單已送達', async ({ restaurantPage, driverPage, deliveryOrderId }) => {
     const orders = restaurantOrdersLocators(restaurantPage);
     const restaurant = restaurantOrdersActions(restaurantPage);
     const driver = driverActions(driverPage);

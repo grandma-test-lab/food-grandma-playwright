@@ -4,7 +4,7 @@ import { openManagementAs, OrdersPage } from '../support/pages';
 import { expect, test, World } from '../support/test';
 
 test.describe('未使用情境工廠', () => {
-  test('CH30-T01 搜尋與待取餐篩選同時生效', async ({ page, api, caseId }, info) => {
+  test('CH23-T01 搜尋與待取餐篩選同時生效', async ({ page, api, caseId }, info) => {
     // Arrange：準備備餐中與待取餐訂單，確認搜尋可找到兩筆。
     const world = new World(api, caseId);
     const restaurant = await world.restaurant();
@@ -54,7 +54,7 @@ test.describe('v1', () => {
     await world.api.markReady(restaurant.token, ready.id);
     return { restaurant, common, cooking, ready };
   }
-  test('CH30-T01 搜尋與待取餐篩選同時生效', async ({ page, api, caseId }, info) => {
+  test('CH23-T01 搜尋與待取餐篩選同時生效', async ({ page, api, caseId }, info) => {
     // Arrange：準備備餐中與待取餐訂單，確認搜尋可找到兩筆。
     const world = new World(api, caseId);
     const { restaurant, common, cooking, ready } = await seedTwoOrders(world);
@@ -109,7 +109,7 @@ test.describe('v2', () => {
       return this.world.readOrder(this.restaurant, order.id);
     }
   }
-  test('CH30-T01 搜尋與待取餐篩選同時生效', async ({ page, api, caseId }, info) => {
+  test('CH23-T01 搜尋與待取餐篩選同時生效', async ({ page, api, caseId }, info) => {
     // Arrange：準備備餐中與待取餐訂單，確認搜尋可找到兩筆。
     const world = new World(api, caseId);
     const mother = await OrderMother.open(world);

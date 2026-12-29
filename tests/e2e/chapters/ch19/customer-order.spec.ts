@@ -181,7 +181,7 @@ async function expectOrderPlaced(page: Page, api: Api, restaurant: Restaurant, o
 }
 
 test.describe('POM（未使用流程模式）', () => {
-  test('CH25-T01 顧客搜尋餐廳、選擇餐點並完成訂單', async ({ page, api, restaurant, order, shop }) => {
+  test('CH19-T01 顧客搜尋餐廳、選擇餐點並完成訂單', async ({ page, api, restaurant, order, shop }) => {
     // Arrange：使用本次顧客與餐點，開啟餐廳列表；購物車為空。
     await page.goto('/customer/restaurants');
 
@@ -200,7 +200,7 @@ test.describe('POM（未使用流程模式）', () => {
 });
 
 test.describe('流暢介面（Fluent Interface）', () => {
-  test('CH25-T01 顧客搜尋餐廳、選擇餐點並完成訂單', async ({ page, api, restaurant, order, shop }) => {
+  test('CH19-T01 顧客搜尋餐廳、選擇餐點並完成訂單', async ({ page, api, restaurant, order, shop }) => {
     // Arrange：使用本次顧客與餐點，開啟餐廳列表；購物車為空。
     await page.goto('/customer/restaurants');
     const ordering = new CustomerOrderJourney(shop);
@@ -222,7 +222,7 @@ test.describe('流暢介面（Fluent Interface）', () => {
 });
 
 test.describe('Workflow Facade', () => {
-  test('CH25-T01 顧客搜尋餐廳、選擇餐點並完成訂單', async ({ page, api, restaurant, order, shop }) => {
+  test('CH19-T01 顧客搜尋餐廳、選擇餐點並完成訂單', async ({ page, api, restaurant, order, shop }) => {
     // Arrange：使用本次顧客與餐點，開啟餐廳列表；購物車為空。
     await page.goto('/customer/restaurants');
     const workflow = new CustomerOrderingWorkflow(shop);
@@ -234,7 +234,7 @@ test.describe('Workflow Facade', () => {
     await expectOrderPlaced(page, api, restaurant, order);
   });
 
-  test('CH25-T02 餐廳管理者從兩筆訂單中搜尋指定配送地址', async ({ page, api, restaurant, order, customerWorkflows }) => {
+  test('CH19-T02 餐廳管理者從兩筆訂單中搜尋指定配送地址', async ({ page, api, restaurant, order, customerWorkflows }) => {
     // Arrange：兩位顧客各透過網頁下一筆訂單，再開啟餐廳訂單列表。
     const orderA = { ...order, address: `${order.address} A` };
     const orderB = { ...order, address: `${order.address} B` };

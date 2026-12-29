@@ -7,7 +7,7 @@ import { expect, test, World } from '../support/test';
 
 
 test.describe('未使用本章模式', () => {
-  test('CH32-T01 將原價格 100 修改為 150，保留原餐點及其他資料', async ({ page, api, restaurant, caseId, request }, info) => {
+  test('CH25-T01 將原價格 100 修改為 150，保留原餐點及其他資料', async ({ page, api, restaurant, caseId, request }, info) => {
     // Arrange：準備本次餐點，開啟編輯頁面並確認原有資料。
     const input = { name: `${caseId} meal ${info.repeatEachIndex + 1}`, short_description: `${caseId} original description`, image: '', price: 100 };
     const original = await api.createMeal(restaurant.token, input);
@@ -33,7 +33,7 @@ test.describe('未使用本章模式', () => {
     await expect(form.price()).toHaveValue(String(150));
   });
 
-  test('CH32-T02 建立後可以依編號查詢餐點', async ({ api, request, caseId }, info) => {
+  test('CH25-T02 建立後可以依編號查詢餐點', async ({ api, request, caseId }, info) => {
     // Arrange：準備相同餐點欄位。
     const restaurant = await new World(api, caseId).restaurant();
     const input = { name: 'Repository meal', short_description: 'Original description', price: 100 };
@@ -46,7 +46,7 @@ test.describe('未使用本章模式', () => {
     expect(found).toMatchObject({ ...input, id: original.id });
   });
 
-  test('CH32-T03 更新原餐點而不新增資料', async ({ api, request, caseId }, info) => {
+  test('CH25-T03 更新原餐點而不新增資料', async ({ api, request, caseId }, info) => {
     // Arrange：建立價格 100 的餐點。
     const restaurant = await new World(api, caseId).restaurant();
     const input = { name: 'Price contract', price: 100 };
@@ -66,7 +66,7 @@ test.describe('未使用本章模式', () => {
 });
 
 test.describe('v1', () => {
-  test('CH32-T01 將原價格 100 修改為 150，保留原餐點及其他資料', async ({ page, api, restaurant, caseId, request }, info) => {
+  test('CH25-T01 將原價格 100 修改為 150，保留原餐點及其他資料', async ({ page, api, restaurant, caseId, request }, info) => {
     // Arrange：準備本次餐點，開啟編輯頁面並確認原有資料。
     const input = { name: `${caseId} meal ${info.repeatEachIndex + 1}`, short_description: `${caseId} original description`, image: '', price: 100 };
     const original = await api.createMeal(restaurant.token, input);
@@ -92,7 +92,7 @@ test.describe('v1', () => {
     await expect(form.price()).toHaveValue(String(150));
   });
 
-  test('CH32-T02 建立後可以依編號查詢餐點', async ({ api, request, caseId }, info) => {
+  test('CH25-T02 建立後可以依編號查詢餐點', async ({ api, request, caseId }, info) => {
     // Arrange：準備相同餐點欄位。
     const restaurant = await new World(api, caseId).restaurant();
     const input = { name: 'Repository meal', short_description: 'Original description', price: 100 };
@@ -105,7 +105,7 @@ test.describe('v1', () => {
     expect(found).toMatchObject({ ...input, id: original.id });
   });
 
-  test('CH32-T03 更新原餐點而不新增資料', async ({ api, request, caseId }, info) => {
+  test('CH25-T03 更新原餐點而不新增資料', async ({ api, request, caseId }, info) => {
     // Arrange：建立價格 100 的餐點。
     const restaurant = await new World(api, caseId).restaurant();
     const input = { name: 'Price contract', price: 100 };
@@ -196,7 +196,7 @@ test.describe('v2', () => {
       return { ...updated };
     }
   }
-  test('CH32-T01 將原價格 100 修改為 150，保留原餐點及其他資料', async ({ page, api, restaurant, caseId, request }, info) => {
+  test('CH25-T01 將原價格 100 修改為 150，保留原餐點及其他資料', async ({ page, api, restaurant, caseId, request }, info) => {
     // Arrange：準備本次餐點，開啟編輯頁面並確認原有資料。
     const input = { name: `${caseId} meal ${info.repeatEachIndex + 1}`, short_description: `${caseId} original description`, image: '', price: 100 };
     const repository = new ApiMealsRepository(api, request, restaurant.token);
@@ -223,7 +223,7 @@ test.describe('v2', () => {
     await expect(form.price()).toHaveValue(String(150));
   });
 
-  test('CH32-T02 建立後可以依編號查詢餐點', async ({ api, request, caseId }, info) => {
+  test('CH25-T02 建立後可以依編號查詢餐點', async ({ api, request, caseId }, info) => {
     // Arrange：準備相同餐點欄位。
     const restaurant = await new World(api, caseId).restaurant();
     const repository = new ApiMealsRepository(api, request, restaurant.token);
@@ -237,7 +237,7 @@ test.describe('v2', () => {
     expect(found).toMatchObject({ ...input, id: original.id });
   });
 
-  test('CH32-T03 更新原餐點而不新增資料', async ({ api, request, caseId }, info) => {
+  test('CH25-T03 更新原餐點而不新增資料', async ({ api, request, caseId }, info) => {
     // Arrange：建立價格 100 的餐點。
     const restaurant = await new World(api, caseId).restaurant();
     const repository = new ApiMealsRepository(api, request, restaurant.token);
@@ -252,7 +252,7 @@ test.describe('v2', () => {
     expect(await repository.all()).toEqual([updated]);
   });
 
-  test('CH32-T02 Fake 補充：相同資料存取行為', async ({ }, info) => {
+  test('CH25-T02 Fake 補充：相同資料存取行為', async ({ }, info) => {
     // Arrange：使用本次測試獨立的記憶體資料。
     const repository = new InMemoryMealsRepository();
 
@@ -264,7 +264,7 @@ test.describe('v2', () => {
     expect(found).toEqual(original);
   });
 
-  test('CH32-T03 Fake 補充：相同資料存取行為', async ({ }, info) => {
+  test('CH25-T03 Fake 補充：相同資料存取行為', async ({ }, info) => {
     // Arrange：使用本次測試獨立的記憶體資料。
     const repository = new InMemoryMealsRepository();
 

@@ -3,7 +3,7 @@ import { MealFormPage, MealsPage, openManagementAs } from '../../support/pages';
 import { expect, test } from '../../support/test';
 
 test.describe('未使用依編號定位', () => {
-  test('CH21-T01 將原價格 100 修改為 150，保留原餐點及其他資料', async ({ page, api, restaurant, subject }, info) => {
+  test('CH18-T02 將原價格 100 修改為 150，保留原餐點及其他資料', async ({ page, api, restaurant, subject }, info) => {
     // Arrange：準備本次餐點，開啟編輯頁面並確認原有資料。
     const { original, idsBefore } = subject;
     const meals = new MealsPage(page);
@@ -30,7 +30,7 @@ test.describe('未使用依編號定位', () => {
 });
 
 test.describe('v1', () => {
-  test('CH21-T01 將原價格 100 修改為 150，保留原餐點及其他資料', async ({ page, api, restaurant, subject }, info) => {
+  test('CH18-T02 將原價格 100 修改為 150，保留原餐點及其他資料', async ({ page, api, restaurant, subject }, info) => {
     // Arrange：準備本次餐點，開啟編輯頁面並確認原有資料。
     const { original, idsBefore } = subject;
     const meals = new MealsPage(page);
@@ -57,7 +57,7 @@ test.describe('v1', () => {
 });
 
 test.describe('v2', () => {
-  test('CH21-T01 將原價格 100 修改為 150，保留原餐點及其他資料', async ({ page, api, restaurant, subject }, info) => {
+  test('CH18-T02 將原價格 100 修改為 150，保留原餐點及其他資料', async ({ page, api, restaurant, subject }, info) => {
     // Arrange：準備本次餐點，開啟編輯頁面並確認原有資料。
     const { original, idsBefore } = subject;
     const meals = new MealsPage(page);
