@@ -4,8 +4,8 @@ import { expect, test } from './fixtures/roles';
 import { restaurantSignInActions, restaurantOrdersActions, driverActions } from './pages/actions';
 import { restaurantOrdersLocators, driverDeliveryLocators } from './pages/locators';
 
-test.describe('CH15-T01 餐廳管理者登入後看到訂單管理', () => {
-  test('CH15-T01 餐廳管理者登入後看到訂單管理', async ({ page, demo }) => {
+test.describe('CH16-T01 餐廳管理者登入後看到訂單管理', () => {
+  test('CH16-T01 餐廳管理者登入後看到訂單管理', async ({ page, demo }) => {
     const signIn = restaurantSignInActions(page);
     const orders = restaurantOrdersLocators(page);
 
@@ -24,8 +24,8 @@ test.describe('CH15-T01 餐廳管理者登入後看到訂單管理', () => {
   });
 });
 
-test.describe('CH15-T02 指定訂單變成待取餐', () => {
-  test('CH15-T02 指定訂單變成待取餐', async ({ restaurantPage, demo }) => {
+test.describe('CH16-T02 指定訂單變成待取餐', () => {
+  test('CH16-T02 指定訂單變成待取餐', async ({ restaurantPage, demo }) => {
     const orderId = demo.seeded_order_id;
     const orders = restaurantOrdersLocators(restaurantPage);
     const actions = restaurantOrdersActions(restaurantPage);
@@ -43,8 +43,8 @@ test.describe('CH15-T02 指定訂單變成待取餐', () => {
   });
 });
 
-test.describe('CH15-T03 外送員確認送達後，餐廳看到同一筆訂單已送達', () => {
-  test('CH15-T03 外送員確認送達後，餐廳看到同一筆訂單已送達', async ({ restaurantPage, driverPage, deliveryOrderId }) => {
+test.describe('CH16-T03 外送員確認送達後，餐廳看到同一筆訂單已送達', () => {
+  test('CH16-T03 外送員確認送達後，餐廳看到同一筆訂單已送達', async ({ restaurantPage, driverPage, deliveryOrderId }) => {
     const orders = restaurantOrdersLocators(restaurantPage);
     const restaurant = restaurantOrdersActions(restaurantPage);
     const driver = driverActions(driverPage);

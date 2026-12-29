@@ -27,13 +27,13 @@ npm --prefix tests/e2e/chapters run chapter -- 26 --variant v2 --config=ch26/pla
 | 改寫前 | 2 | 1 | `2 passed` | 0 ms | 2.2 秒 |
 | 改寫後 | 2 | 2 | `2 passed` | 1,249 ms | 1.8 秒 |
 
-[執行時間紀錄](worker-mode/results.json)列出各測試的 worker 編號和開始、結束時間。重疊時間取較早的結束時間減去較晚的開始時間。改寫前後都允許使用兩個 worker，改寫後的兩支測試才由不同 worker 同時執行。
+[執行時間紀錄](worker-mode/results.json)列出各測試的 worker 編號和開始、結束時間。紀錄中的 `CH34-T01`、`CH34-T02` 分別對應目前的 `CH26-T01`、`CH26-T02`。重疊時間取較早的結束時間減去較晚的開始時間。改寫前後都允許使用兩個 worker，改寫後的兩支測試才由不同 worker 同時執行。
 
 ## 4.4｜請 AI 沿用第 26 章寫法新增測試
 
 在新的 Claude Code 對話貼上[提示詞](ai-generated/prompt.txt)。書中使用的[完整測試](ai-generated/with-repository.spec.ts)保留在同一個資料夾。
 
-可執行版本只調整了匯入路徑，讓程式放在 ch26/ 時仍能使用共用程式和第 26 章的 Repository。請用以下指令分別執行 1 個和 2 個 worker。
+可執行版本使用 `CH26-T03` 和 `CH26-T04`，並匯入共用程式和書中第 26 章的 Repository。請用以下指令分別執行 1 個和 2 個 worker。
 
 ```text
 npm --prefix tests/e2e/chapters run chapter -- 26 --variant v2 --config=ch26/playwright.config.ts --project=ai-generated --workers=1
@@ -47,6 +47,6 @@ npm --prefix tests/e2e/chapters run chapter -- 26 --variant v2 --config=ch26/pla
 
 [執行與資料庫核對紀錄](ai-generated/results.json)列出兩支測試的執行時間、worker 編號，以及執行後查到的餐點編號、餐廳編號與價格。兩輪都各有一筆 150 元和一筆 180 元的雞腿便當，分屬不同餐廳。
 
-Claude 為新增案例沿用了帳號表中的 `CH32-T02`，這個編號也出現在第 26 章的另一個情境。上述指令只選本實驗，並為每輪準備獨立資料庫。
+紀錄中的 `CH32-T01`、`CH32-T02` 分別對應目前的 `CH26-T03`、`CH26-T04`。上述指令只選本實驗，並為每輪準備獨立資料庫。
 
 本頁結果來自 2026 年 11 月 11 日（台灣時間）的實測。整輪耗時供本次觀察，會隨執行環境改變。每次執行的完整 Playwright 報告與 trace 會寫到終端機顯示的結果資料夾。

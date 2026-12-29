@@ -5,7 +5,7 @@ import { expect, test } from '../../support/test';
 test.describe('v2', () => {
   test.describe.configure({ mode: 'parallel' });
   for (const [index, price] of [150, 180].entries()) {
-    test(`CH34-T0${index + 1} 將原價格 100 修改為 ${price}`, async ({ page, api, restaurant, subject }, info) => {
+    test(`CH26-T0${index + 1} 將原價格 100 修改為 ${price}`, async ({ page, api, restaurant, subject }, info) => {
       // Arrange：準備本次餐點，開啟編輯頁面並確認原有資料。
       const { original, idsBefore } = subject;
       const meals = new MealsPage(page);

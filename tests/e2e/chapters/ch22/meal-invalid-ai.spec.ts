@@ -11,9 +11,9 @@ type InvalidMealCase = {
 };
 
 const cases: InvalidMealCase[] = [
-  { caseId: 'CH28-T05', title: '名稱留空', values: { name: '', price: '120' }, field: 'name', failure: 'valueMissing' },
-  { caseId: 'CH28-T06', title: '價格輸入負數 -1', values: { name: '負價格便當', price: '-1' }, field: 'price', failure: 'rangeUnderflow' },
-  { caseId: 'CH28-T07', title: '價格輸入小數 12.5', values: { name: '小數價格便當', price: '12.5' }, field: 'price', failure: 'stepMismatch' },
+  { caseId: 'CH22-T05', title: '名稱留空', values: { name: '', price: '120' }, field: 'name', failure: 'valueMissing' },
+  { caseId: 'CH22-T06', title: '價格輸入負數 -1', values: { name: '負價格便當', price: '-1' }, field: 'price', failure: 'rangeUnderflow' },
+  { caseId: 'CH22-T07', title: '價格輸入小數 12.5', values: { name: '小數價格便當', price: '12.5' }, field: 'price', failure: 'stepMismatch' },
 ];
 
 const isCreateMealRequest = (request: Request) =>

@@ -11,7 +11,7 @@ type OrderCase = {
 
 const directCases: OrderCase[] = [
   {
-    caseId: 'CH29-T02', expectedQuantity: 1, expectedTotal: 120,
+    caseId: 'CH23-T02', expectedQuantity: 1, expectedTotal: 120,
     prepareOrder: (restaurantName, meal) => ({
       restaurantName,
       mealId: meal.id,
@@ -21,7 +21,7 @@ const directCases: OrderCase[] = [
     }),
   },
   {
-    caseId: 'CH29-T03', expectedQuantity: 2, expectedTotal: 240,
+    caseId: 'CH23-T03', expectedQuantity: 2, expectedTotal: 240,
     prepareOrder: (restaurantName, meal) => ({
       restaurantName,
       mealId: meal.id,
@@ -34,11 +34,11 @@ const directCases: OrderCase[] = [
 
 const builderCases: OrderCase[] = [
   {
-    caseId: 'CH29-T02', expectedQuantity: 1, expectedTotal: 120,
+    caseId: 'CH23-T02', expectedQuantity: 1, expectedTotal: 120,
     prepareOrder: (restaurantName, meal) => new OrderBuilder(restaurantName, meal).withQuantity(1).build(),
   },
   {
-    caseId: 'CH29-T03', expectedQuantity: 2, expectedTotal: 240,
+    caseId: 'CH23-T03', expectedQuantity: 2, expectedTotal: 240,
     prepareOrder: (restaurantName, meal) => new OrderBuilder(restaurantName, meal).withQuantity(2).build(),
   },
 ];

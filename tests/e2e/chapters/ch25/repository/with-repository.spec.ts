@@ -3,7 +3,7 @@ import { expect, test } from '../../support/test';
 import { ApiMealsRepository } from './api-meals-repository';
 
 test.describe('v2 使用 Repository', () => {
-  test('CH32-T01 修改原餐點價格', async ({ page, api, restaurant }) => {
+  test('CH25-T01 修改原餐點價格', async ({ page, api, restaurant }) => {
     // Arrange：建立一筆 100 元的雞腿便當。
     const input = {
       name: '雞腿便當',

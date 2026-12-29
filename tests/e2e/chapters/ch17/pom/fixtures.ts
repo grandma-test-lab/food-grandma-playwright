@@ -3,7 +3,7 @@ import type { MealView, OrderView } from '../../support/api';
 import { test as base, World, type Restaurant } from '../../support/base-fixtures';
 import { accountsFor, testPassword } from '../../support/env';
 
-const accountSet = 'CH20-T01';
+const accountSet = 'CH17-T02';
 
 export function restaurantCredentials() {
   return {
@@ -43,7 +43,7 @@ export const test = base.extend<{
   },
   cookingOrder: async ({ api, restaurant, meal }, use) => {
     // 顧客有未完成的訂單時無法再訂餐，備餐演練使用自己的顧客帳號。
-    const world = new World(api, 'CH15-T04');
+    const world = new World(api, 'CH17-T04');
     const address = `台北市示範路 3 號（${randomUUID()}）`;
     await use(await world.order(restaurant, 'customerA', address, meal.id));
   },

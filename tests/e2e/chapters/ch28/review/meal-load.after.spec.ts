@@ -3,7 +3,7 @@ import { MealFormPage, MealsPage, openManagementAs } from '../../support/pages';
 import { expect, test } from '../../support/test';
 
 test.describe('等欄位出現原值', () => {
-  test('CH35-T01 將原價格 100 修改為 150，保留原餐點及其他資料', async ({ page, api, restaurant, subject }, info) => {
+  test('CH28-T01 將原價格 100 修改為 150，保留原餐點及其他資料', async ({ page, api, restaurant, subject }, info) => {
     // Arrange：準備本次餐點，開啟編輯頁面並確認原有資料。
     const { original, idsBefore } = subject;
     const delayMs = info.repeatEachIndex % 2 === 0 ? 900 : 0;

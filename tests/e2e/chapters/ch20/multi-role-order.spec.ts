@@ -10,7 +10,7 @@ import {
 } from './screenplay';
 
 test.describe('POM（角色分工）', () => {
-  test('CH26-T01 顧客下單、餐廳備餐完成、外送員接單並確認送達', async ({ actorsPages, api, restaurant, scenario }, info) => {
+  test('CH20-T01 顧客下單、餐廳備餐完成、外送員接單並確認送達', async ({ actorsPages, api, restaurant, scenario }, info) => {
     // Arrange：準備一份可訂購的餐點，讓顧客、餐廳管理者和外送員各自登入。
     const customer = new CustomerOrderingWorkflow(actorsPages.customer);
     const manager = new RestaurantOrdersPage(actorsPages.manager);
@@ -43,7 +43,7 @@ test.describe('POM（角色分工）', () => {
     await expectLifecycle(actorsPages, scenario, [created, ready, onTheWay, delivered], info);
   });
 
-  test('CH26-T03 兩位顧客的訂單由不同外送員接單並交錯送達', async ({ actorsPages, extraPages, api, restaurant, caseId, scenario }, info) => {
+  test('CH20-T03 兩位顧客的訂單由不同外送員接單並交錯送達', async ({ actorsPages, extraPages, api, restaurant, caseId, scenario }, info) => {
     // Arrange：兩位顧客、一位管理者、兩位外送員各自使用獨立登入環境。
     const world = new World(api, caseId);
     const otherDriver = await api.driverProfile(await world.token('driverB'));
@@ -99,7 +99,7 @@ test.describe('POM（角色分工）', () => {
 });
 
 test.describe('Screenplay', () => {
-  test('CH26-T01 顧客下單、餐廳備餐完成、外送員接單並確認送達', async ({ actorsPages, api, restaurant, scenario }, info) => {
+  test('CH20-T01 顧客下單、餐廳備餐完成、外送員接單並確認送達', async ({ actorsPages, api, restaurant, scenario }, info) => {
     // Arrange：準備一份可訂購的餐點，讓顧客、餐廳管理者和外送員各自登入。
     const customer = new Actor('顧客', new BrowseTheWeb(actorsPages.customer));
     const manager = new Actor('餐廳管理者', new BrowseTheWeb(actorsPages.manager), new ReadRestaurantOrders(api, restaurant.token));
@@ -129,7 +129,7 @@ test.describe('Screenplay', () => {
     await expectLifecycle(actorsPages, scenario, [created, ready, onTheWay, delivered], info);
   });
 
-  test('CH26-T03 兩位顧客的訂單由不同外送員接單並交錯送達', async ({ actorsPages, extraPages, api, restaurant, caseId, scenario }, info) => {
+  test('CH20-T03 兩位顧客的訂單由不同外送員接單並交錯送達', async ({ actorsPages, extraPages, api, restaurant, caseId, scenario }, info) => {
     // Arrange：兩位顧客、一位管理者、兩位外送員各自使用獨立登入環境。
     const world = new World(api, caseId);
     const otherDriver = await api.driverProfile(await world.token('driverB'));

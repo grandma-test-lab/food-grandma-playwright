@@ -6,8 +6,8 @@ type SeededReadyOrder = { orderId: number; driverToken: string };
 type SignedInDriver = { ordersPage: DriverOrdersPage; deliveryPage: DriverDeliveryPage };
 
 function demoAdminHeaders() {
-  const key = process.env.CH27_DEMO_RESET_KEY;
-  if (!key) throw new Error('請用第 27 章的章節指令啟動專用測試資料庫。');
+  const key = process.env.CH21_DEMO_RESET_KEY;
+  if (!key) throw new Error('請用 npm run chapter -- 21 啟動專用測試資料庫。');
   return { 'X-Demo-Reset-Key': key };
 }
 
@@ -61,7 +61,7 @@ const generalTest = base.extend<{
 });
 
 generalTest.describe('General Fixture', () => {
-  generalTest('CH27-T02 外送員接單後可以在配送頁面看到這筆訂單', async ({ everythingReady }) => {
+  generalTest('CH21-T02 外送員接單後可以在配送頁面看到這筆訂單', async ({ everythingReady }) => {
     // Arrange：只取出要接的訂單與外送員頁面。
     const { orderId, driverPage } = everythingReady;
     const ordersPage = new DriverOrdersPage(driverPage);
@@ -93,7 +93,7 @@ const focusedTest = base.extend<{ seededReadyOrder: SeededReadyOrder; signedInDr
 });
 
 focusedTest.describe('用途明確的 Fixture', () => {
-  focusedTest('CH27-T02 外送員接單後可以在配送頁面看到這筆訂單', async ({ seededReadyOrder, signedInDriver }) => {
+  focusedTest('CH21-T02 外送員接單後可以在配送頁面看到這筆訂單', async ({ seededReadyOrder, signedInDriver }) => {
     // Arrange：取出本次準備的訂單編號與外送員頁面物件。
     const { orderId } = seededReadyOrder;
     const { ordersPage, deliveryPage } = signedInDriver;

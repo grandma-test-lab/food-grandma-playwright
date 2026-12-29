@@ -2,8 +2,8 @@
 // seed: ch16/generated/seed.spec.ts
 import { expect, test } from '../fixtures/demo';
 
-test.describe('CH15-T01 餐廳管理者登入後看到訂單管理', () => {
-  test('CH15-T01 餐廳管理者登入後看到訂單管理', async ({ page, demo }) => {
+test.describe('CH16-T01 餐廳管理者登入後看到訂單管理', () => {
+  test('CH16-T01 餐廳管理者登入後看到訂單管理', async ({ page, demo }) => {
     // 前置：有可用的餐廳管理帳號（demo fixture 提供），目前尚未登入。
 
     // 1. 開啟餐廳後台登入頁面。
@@ -23,8 +23,8 @@ test.describe('CH15-T01 餐廳管理者登入後看到訂單管理', () => {
   });
 });
 
-test.describe('CH15-T02 指定訂單變成待取餐', () => {
-  test('CH15-T02 指定訂單變成待取餐', async ({ page, demo }) => {
+test.describe('CH16-T02 指定訂單變成待取餐', () => {
+  test('CH16-T02 指定訂單變成待取餐', async ({ page, demo }) => {
     // 前置：餐廳管理者已登入訂單管理頁面，並記下「備餐中」的訂單編號。
     const orderNo = `#${String(demo.seeded_order_id).padStart(4, '0')}`;
     await page.goto('/management/sign-in');
@@ -48,8 +48,8 @@ test.describe('CH15-T02 指定訂單變成待取餐', () => {
   });
 });
 
-test.describe('CH15-T03 外送員確認送達後，餐廳看到同一筆訂單已送達', () => {
-  test('CH15-T03 外送員確認送達後，餐廳看到同一筆訂單已送達', async ({ page, browser, demo, deliveryOrderId }, testInfo) => {
+test.describe('CH16-T03 外送員確認送達後，餐廳看到同一筆訂單已送達', () => {
+  test('CH16-T03 外送員確認送達後，餐廳看到同一筆訂單已送達', async ({ page, browser, demo, deliveryOrderId }, testInfo) => {
     // 前置：管理者已登入訂單管理頁面；外送員只有一筆進行中配送（deliveryOrderId）。
     // 管理者與外送員各自使用獨立的瀏覽器登入環境。
     const orderNo = `#${String(deliveryOrderId).padStart(4, '0')}`;
