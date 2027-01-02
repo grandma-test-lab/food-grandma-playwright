@@ -4,18 +4,18 @@
 
 ## 功能
 
-`01-restaurant-auth`
+`01-driver-accept-order`
 
 ## 輸入檔案
 
-- `specs-draft/01-restaurant-auth/feature-brief.md`
-- `specs-draft/01-restaurant-auth/product-evidence.md`
+- `specs-draft/01-driver-accept-order/feature-brief.md`
+- `specs-draft/01-driver-accept-order/product-evidence.md`
 
 ## 任務
 
 請將規格草稿寫成 Markdown，儲存至以下路徑：
 
-`specs-generated/01-restaurant-auth.md`
+`specs-generated/01-driver-accept-order.md`
 
 使用繁體中文與台灣地區用語，依照以下結構整理內容：
 
@@ -40,7 +40,7 @@
 
 - `feature-brief.md` 記錄尚未核准的預期行為。產出文件的狀態應標示為「草稿，待人工審查」，所有審查選項均保持未勾選。審查確認前，不得將草稿視為正式測試判準。
 - `product-evidence.md` 提供尚待查核的實作與 UI 線索。請將其中的 API 路徑、請求格式、回應格式與錯誤狀態標示為「待查核」，不得把現況線索當成已核准的產品需求。
-- 不得讀取或複製 `specs/01-restaurant-auth.md`。這是另外維護的參考規格，可能包含先前確認的需求；不得修改 `specs/` 下的任何檔案。
+- 不得讀取或複製 `specs/01-driver-accept-order.md`。這是另外維護的參考規格，可能包含先前確認的需求；不得修改 `specs/` 下的任何檔案。
 - 不得自行補寫沒有來源的 API 回應、HTTP 狀態碼、資料庫欄位、定位器、測試結果、核准紀錄或參考來源。尚未確認的細節應標示為「待查核」。
 - 只可寫入指定的輸出檔案，不得建立測試程式碼或修改產品程式碼。
 - 若輸入資料互相矛盾，或現況線索與預期行為不同，請分別列出各來源的說法及待審查的問題，不得自行選擇、改寫或用現況覆蓋需求。預期結果不夠明確時，也應列為待確認事項。

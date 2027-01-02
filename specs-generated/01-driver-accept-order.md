@@ -74,7 +74,6 @@
 2. **「進行中配送」的定義**：哪些訂單狀態應計入 3 筆上限？接取成功後，訂單應變為哪個狀態？需求只寫明指派結果與顯示位置。
 3. **即時反映的判準**：需求未說明應更新哪個頁面、可接受的等待時間，也未說明接單後是否自動前往「進行中配送」畫面。
 4. **達到上限時的操作方式**：「接取訂單」是否仍可點選？提示應在點選後出現，還是以其他方式呈現？需求只寫「嘗試接取」時顯示提示，未說明提示的位置與停留時間。
-5. **功能名稱與內容不一致**：功能代號 `01-restaurant-auth` 字面上指餐廳驗證，輸入內容則是外送員接單。代號是否正確？
 
 ### 證據限制
 
@@ -83,5 +82,5 @@
 
 ## 來源
 
-- `specs-draft/01-restaurant-auth/feature-brief.md`：預期行為，需求草稿，尚未核准。
-- `specs-draft/01-restaurant-auth/product-evidence.md`：UI 與 API 現況線索，尚待查核。
+- `specs-draft/01-driver-accept-order/feature-brief.md`：預期行為，需求草稿，尚未核准。
+- `specs-draft/01-driver-accept-order/product-evidence.md`：UI 與 API 現況線索，尚待查核。

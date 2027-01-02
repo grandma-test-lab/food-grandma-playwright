@@ -1,12 +1,12 @@
 # Food Grandma：規格驅動測試範例
 
-本目錄包含五份主要練習規格，以及一份三角色權限完整參考版，可交給人與 AI 共同審查。`01-restaurant-auth.md` 是外送員接單的入門範例；`01-restaurant-auth-all.md` 擴充為顧客、外送員與店家管理者的權限分析。
+本目錄包含五份主要練習規格，以及一份三角色權限完整參考版，可交給人與 AI 共同審查。`01-driver-accept-order.md` 是外送員接單的入門範例；`01-restaurant-auth-all.md` 擴充為顧客、外送員與店家管理者的權限分析。
 
 ## 規格索引
 
 | 規格 | 主題 | 對應設計模式 |
 |---|---|---|
-| [01 入門](01-restaurant-auth.md) | 外送員接單權限 | 角色權限、正向／拒絕案例 |
+| [01 入門](01-driver-accept-order.md) | 外送員接單權限 | 角色權限、正向／拒絕案例 |
 | [01 完整參考](01-restaurant-auth-all.md) | 顧客、外送員、店家管理者認證與權限 | 決策表、跨角色流程、狀態轉換 |
 | [02](02-order-search-filter.md) | 訂單搜尋、狀態篩選與空狀態 | OrdersPage、OrderRow、DDT |
 | [03](03-order-mark-ready.md) | 備餐完成與狀態持久化 | POM、領域斷言、狀態轉換測試 |
@@ -15,9 +15,9 @@
 
 ## AI 產生規格草稿
 
-- `specs-draft/01-restaurant-auth/` 存放提供給 AI 的需求草稿與現況線索。
+- `specs-draft/01-driver-accept-order/` 存放提供給 AI 的需求草稿與現況線索。
 - `.github/prompts/generate-spec.md` 說明如何根據這些輸入整理規格草稿。
-- AI 的輸出放在 `specs-generated/01-restaurant-auth.md`，不覆寫本目錄中的參考規格。
+- AI 的輸出放在 `specs-generated/01-driver-accept-order.md`，不覆寫本目錄中的參考規格。
 - `specs-generated/` 內的內容尚未核准，不可直接當成測試需求；人工審查後，才決定是否整理進 `specs/`。
 
 ## 依據與狀態

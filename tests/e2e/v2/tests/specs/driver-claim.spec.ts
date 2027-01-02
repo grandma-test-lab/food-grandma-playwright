@@ -2,7 +2,7 @@ import { expect, test } from '../support/fixtures';
 import { OrderMother } from '../support/order-mother';
 import { DriverDeliveryPage, DriverOrdersPage } from '../support/pages/driver-pages';
 
-// 規格：specs/01-restaurant-auth.md（ROLE-01、ROLE-02）。
+// 規格：specs/01-driver-accept-order.md（ROLE-01、ROLE-02）。
 // 外送員頁面沒有登入 UI，所以以 session 預載該案例外送員的真實 token；接單操作本身走真實 UI。
 
 test.describe('外送員 A 接單', () => {

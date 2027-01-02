@@ -1,6 +1,6 @@
 # Food Grandma 三角色認證與權限規格（完整參考版）
 
-狀態：根據配套專案目前實作整理的參考草案；業務權限仍須產品／作者核准，案例未執行。共用測試前提見 [README](README.md)。本文件是完整參考版；入門流程請先讀 [01-restaurant-auth.md](01-restaurant-auth.md)。
+狀態：根據配套專案目前實作整理的參考草案；業務權限仍須產品／作者核准，案例未執行。共用測試前提見 [README](README.md)。本文件是完整參考版；入門流程請先讀 [01-driver-accept-order.md](01-driver-accept-order.md)。
 
 ## 目的與範圍
 
