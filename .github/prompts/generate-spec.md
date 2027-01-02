@@ -1,43 +1,49 @@
-# Generate a Food Grandma specification draft
+# 整理 Food Grandma 規格草稿
 
-Run this prompt from the companion repository root. Read only the input files named below for product requirements. Do not edit the curated `specs/` directory.
+請在範例專案根目錄使用這份提示詞。產品需求僅以下列輸入檔案為依據，不得修改存放參考規格的 `specs/` 目錄。
 
-## Feature
+## 功能
 
 `01-restaurant-auth`
 
-## Input files
+## 輸入檔案
 
 - `specs-draft/01-restaurant-auth/feature-brief.md`
 - `specs-draft/01-restaurant-auth/product-evidence.md`
 
-## Task
+## 任務
 
-Create a Markdown specification draft at:
+請將規格草稿寫成 Markdown，儲存至以下路徑：
 
 `specs-generated/01-restaurant-auth.md`
 
-Use Traditional Chinese (Taiwan). Organize the document with these sections:
+使用繁體中文與台灣地區用語，依照以下結構整理內容：
 
-1. Title and draft status
-2. Purpose and scope
-3. Role and preconditions
-4. Business rules with stable rule IDs
-5. Review status, initially pending human review
-6. Acceptance scenarios with test case IDs, Given, When, Then, and verification method
-7. Test data and technical clues
-8. Open questions and evidence limitations
-9. Sources
+1. 標題與草稿狀態
+2. 目的與範圍
+3. 適用角色與前置條件
+4. 業務規則，使用固定的規則編號
+5. 審查狀態，初始狀態為「待人工審查」
+6. 驗收情境，包含測試案例編號、Given、When、Then 與驗證方式
+7. 測試資料與技術線索
+8. 待確認事項與證據限制
+9. 來源
 
-Create exactly two acceptance scenarios from the provided requirements: one positive case where a driver with two active deliveries accepts a third, and one negative case where a driver with three active deliveries attempts to accept a fourth. Preserve the stated expected UI result and data invariants. Do not add other cases or invent additional business rules.
+請根據提供的需求，只建立以下兩個驗收情境：
 
-## Constraints
+- 正向情境：外送員已有 2 筆進行中配送，接取第 3 筆訂單。
+- 負向情境：外送員已有 3 筆進行中配送，嘗試接取第 4 筆訂單。
 
-- Treat `feature-brief.md` as the author's proposed product behavior, not as an approved specification. Mark the generated document as an AI-produced draft pending human review. Leave all review choices unchecked.
-- Treat `product-evidence.md` as unverified implementation/UI clues. Clearly distinguish these clues from desired behavior.
-- Do not read or copy `specs/01-restaurant-auth.md`; it is a separate curated example and may contain earlier decisions. Do not modify any file under `specs/`.
-- Do not invent API responses, HTTP status codes, database fields, locators, test results, approvals, or sources. Mark unverified details as pending verification.
-- Keep the output limited to the specified path. Do not create tests or change application code.
-- If the input sources conflict or leave an expected result unclear, preserve both statements and add a review question instead of resolving the conflict yourself.
+保留需求中指定的預期畫面結果，以及操作前後應維持不變的資料。不得增加其他測試案例，也不得自行補充業務規則。
 
-After writing the file, report its path and list any unresolved questions. Do not move or copy it into `specs/`; promotion requires human review.
+## 限制
+
+- `feature-brief.md` 記錄尚未核准的預期行為。產出文件的狀態應標示為「草稿，待人工審查」，所有審查選項均保持未勾選。審查確認前，不得將草稿視為正式測試判準。
+- `product-evidence.md` 提供尚待查核的實作與 UI 線索。請將其中的 API 路徑、請求格式、回應格式與錯誤狀態標示為「待查核」，不得把現況線索當成已核准的產品需求。
+- 不得讀取或複製 `specs/01-restaurant-auth.md`。這是另外維護的參考規格，可能包含先前確認的需求；不得修改 `specs/` 下的任何檔案。
+- 不得自行補寫沒有來源的 API 回應、HTTP 狀態碼、資料庫欄位、定位器、測試結果、核准紀錄或參考來源。尚未確認的細節應標示為「待查核」。
+- 只可寫入指定的輸出檔案，不得建立測試程式碼或修改產品程式碼。
+- 若輸入資料互相矛盾，或現況線索與預期行為不同，請分別列出各來源的說法及待審查的問題，不得自行選擇、改寫或用現況覆蓋需求。預期結果不夠明確時，也應列為待確認事項。
+- 規格草稿應依上述結構記錄產品與驗收資訊，不加入 AI 操作紀錄或整理過程。
+
+完成後，在回覆中列出檔案路徑與尚待確認的問題。不得將草稿移動或複製到 `specs/`，納入參考規格前須經人工審查。
