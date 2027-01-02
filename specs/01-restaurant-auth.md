@@ -29,6 +29,6 @@
 
 ## 規格來源與審查狀態
 
-- **需求對照**：本書第 30 章表 30-2，以及 `specs-draft/01-restaurant-auth/feature-brief.md` 所列的接單上限與預期行為；後者保留需求草稿的文件狀態。
+- **需求對照**：本書第 30 章表 30-4，以及 `specs-draft/01-restaurant-auth/feature-brief.md` 所列的接單上限與預期行為；後者保留需求草稿的文件狀態。
 - **實作來源**：`food-grandma-fastapi/app/routers/driver.py`、`food-grandma-fastapi/app/auth.py`、`food-grandma-fastapi/app/models.py`、`food-grandma-web/src/pages/driver/Orders.tsx` 與 `food-grandma-web/src/pages/driver/Delivery.tsx`。路徑皆相對於範例專案根目錄。
 - **規格審查狀態**：已核准。
